@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "A blog application",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Elegant blog header illustration with typewriter and coffee cup in warm earth tones (blog-header.dim_1200x400.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-a-frontend-home-page-that-displays-all-blog-posts-as-cards-showing-title-author-publication-date-excerpt-of-content-and-tags-with-posts-listed-in-reverse-chronological-order",
+      "title": "Build a frontend home page that displays all blog posts as cards showing title, author, publication date, excerpt of content, and tags, with posts listed in reverse chronological order",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-blog-post-detail-page-that-displays-the-full-content-of-a-selected-post-including-title-author-publication-date-complete-content-and-all-tags",
+      "title": "Create a blog post detail page that displays the full content of a selected post including title, author, publication date, complete content, and all tags",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-blog-post-creation-form-that-allows-users-to-enter-title-content-using-a-textarea-author-name-and-optional-tags-with-form-validation-and-submission-to-the-backend",
+      "title": "Implement a blog post creation form that allows users to enter title, content (using a textarea), author name, and optional tags, with form validation and submission to the backend",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-edit-functionality-that-allows-users-to-modify-existing-blog-posts-pre-populating-the-form-with-current-post-data-and-updating-the-backend-upon-submission",
+      "title": "Add edit functionality that allows users to modify existing blog posts, pre-populating the form with current post data and updating the backend upon submission",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-delete-functionality-with-confirmation-that-allows-users-to-remove-blog-posts-from-the-system",
+      "title": "Implement delete functionality with confirmation that allows users to remove blog posts from the system",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-cohesive-visual-theme-for-the-blog-with-a-magazine-or-editorial-aesthetic-featuring-elegant-typography-generous-whitespace-and-a-sophisticated-color-palette-that-emphasizes-readability-and-content-applying-this-style-consistently-across-all-pages",
+      "title": "Design a cohesive visual theme for the blog with a magazine or editorial aesthetic, featuring elegant typography, generous whitespace, and a sophisticated color palette that emphasizes readability and content, applying this style consistently across all pages",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-render-the-generated-blog-header-image-as-a-static-asset-in-frontend-public-assets-generated-and-display-it-prominently-on-the-home-page",
+      "title": "Render the generated blog header image as a static asset in frontend/public/assets/generated and display it prominently on the home page",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a blog application with core blogging functionality",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Create a Motoko backend actor with a stable data structure to store blog posts, where each post contains a unique ID, title, content, author name, publication timestamp, and optional tags array",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Implement backend functions to create new blog posts, retrieve all posts in reverse chronological order, retrieve a single post by ID, update existing posts, and delete posts",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Blog Platform",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,2 +1,3 @@
-# blog-platform_4
-Exported from Caffeine project: Blog Platform
+## Blog Platform
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

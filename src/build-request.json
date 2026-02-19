@@ -1,0 +1,176 @@
+{
+  "kind": "build_request",
+  "title": "Create blog application with core functionality",
+  "projectName": "Blog Platform",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a Motoko backend actor with a stable data structure to store blog posts, where each post contains a unique ID, title, content, author name, publication timestamp, and optional tags array",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Blog posts persist across canister upgrades",
+        "Each post has a unique identifier",
+        "Posts include title, content, author, timestamp, and tags fields"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement backend functions to create new blog posts, retrieve all posts in reverse chronological order, retrieve a single post by ID, update existing posts, and delete posts",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can create new posts with all required fields",
+        "Posts are retrieved in newest-first order",
+        "Individual posts can be fetched by their ID",
+        "Existing posts can be updated",
+        "Posts can be deleted by ID"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build a frontend home page that displays all blog posts as cards showing title, author, publication date, excerpt of content, and tags, with posts listed in reverse chronological order",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All published posts are visible on the home page",
+        "Each post card displays title, author, date, content preview, and tags",
+        "Posts are ordered with newest first",
+        "Page layout is clean and readable"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create a blog post detail page that displays the full content of a selected post including title, author, publication date, complete content, and all tags",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can navigate to individual post pages",
+        "Full post content is displayed",
+        "All post metadata is visible",
+        "Page is accessible via direct URL with post ID"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement a blog post creation form that allows users to enter title, content (using a textarea), author name, and optional tags, with form validation and submission to the backend",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form includes fields for title, content, author, and tags",
+        "Required fields are validated before submission",
+        "Successfully submitted posts appear in the blog list",
+        "User receives feedback on successful post creation"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add edit functionality that allows users to modify existing blog posts, pre-populating the form with current post data and updating the backend upon submission",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can access an edit interface for existing posts",
+        "Form is pre-filled with current post data",
+        "Updated posts reflect changes immediately",
+        "Post timestamp or edit history is preserved"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement delete functionality with confirmation that allows users to remove blog posts from the system",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can delete posts from the interface",
+        "Deletion requires confirmation to prevent accidents",
+        "Deleted posts are removed from the list immediately",
+        "Deleted posts cannot be accessed by ID"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Design a cohesive visual theme for the blog with a magazine or editorial aesthetic, featuring elegant typography, generous whitespace, and a sophisticated color palette that emphasizes readability and content, applying this style consistently across all pages",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visual design follows a clear editorial direction",
+        "Typography is elegant and highly readable",
+        "Color scheme supports content focus",
+        "Layout uses whitespace effectively",
+        "Design is consistent across all pages"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Render the generated blog header image as a static asset in frontend/public/assets/generated and display it prominently on the home page",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated header image is placed in the correct directory",
+        "Header image displays on the blog home page",
+        "Image is responsive and properly sized"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must reside in a single Motoko actor in backend/main.mo",
+    "Do not modify read-only UI component paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui",
+    "Use only React, Tailwind CSS, Shadcn, and React Query for the frontend",
+    "Do not implement real-time features, WebSockets, or push notifications",
+    "Do not integrate external authentication providers beyond Internet Identity"
+  ],
+  "nonGoals": [
+    "User authentication or authorization (all users can create/edit/delete any post)",
+    "Comments system",
+    "Blog post categories or advanced taxonomy",
+    "Search functionality",
+    "Rich text editor with formatting toolbar",
+    "Image uploads within post content",
+    "Social sharing buttons",
+    "RSS feed generation",
+    "SEO optimization features"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Elegant blog header illustration with typewriter and coffee cup in warm earth tones (blog-header.dim_1200x400.png)"
+    ],
+    "edits": []
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-frontend-home-page-that-displays-all-blog-posts-as-cards-showing-title-author-publication-date-excerpt-of-content-and-tags-with-posts-listed-in-reverse-chronological-order",
+      "featureTitle": "Build a frontend home page that displays all blog posts as cards showing title, author, publication date, excerpt of content, and tags, with posts listed in reverse chronological order",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/PostCard.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-blog-post-detail-page-that-displays-the-full-content-of-a-selected-post-including-title-author-publication-date-complete-content-and-all-tags",
+      "featureTitle": "Create a blog post detail page that displays the full content of a selected post including title, author, publication date, complete content, and all tags",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/PostDetailPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-blog-post-creation-form-that-allows-users-to-enter-title-content-using-a-textarea-author-name-and-optional-tags-with-form-validation-and-submission-to-the-backend",
+      "featureTitle": "Implement a blog post creation form that allows users to enter title, content (using a textarea), author name, and optional tags, with form validation and submission to the backend",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/CreatePostPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-edit-functionality-that-allows-users-to-modify-existing-blog-posts-pre-populating-the-form-with-current-post-data-and-updating-the-backend-upon-submission",
+      "featureTitle": "Add edit functionality that allows users to modify existing blog posts, pre-populating the form with current post data and updating the backend upon submission",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/EditPostPage.tsx",
+        "frontend/src/pages/PostDetailPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-delete-functionality-with-confirmation-that-allows-users-to-remove-blog-posts-from-the-system",
+      "featureTitle": "Implement delete functionality with confirmation that allows users to remove blog posts from the system",
+      "files": [
+        "frontend/src/components/DeletePostDialog.tsx",
+        "frontend/src/pages/PostDetailPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-cohesive-visual-theme-for-the-blog-with-a-magazine-or-editorial-aesthetic-featuring-elegant-typography-generous-whitespace-and-a-sophisticated-color-palette-that-emphasizes-readability-and-content-applying-this-style-consistently-across-all-pages",
+      "featureTitle": "Design a cohesive visual theme for the blog with a magazine or editorial aesthetic, featuring elegant typography, generous whitespace, and a sophisticated color palette that emphasizes readability and content, applying this style consistently across all pages",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-render-the-generated-blog-header-image-as-a-static-asset-in-frontend-public-assets-generated-and-display-it-prominently-on-the-home-page",
+      "featureTitle": "Render the generated blog header image as a static asset in frontend/public/assets/generated and display it prominently on the home page",
+      "files": [
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

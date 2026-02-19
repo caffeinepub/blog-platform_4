@@ -1,0 +1,176 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Blog Platform Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-3",
+      "summary": "Display all blog posts as cards on the home page in reverse chronological order",
+      "acceptanceCriteria": [
+        "All published posts are visible on the home page",
+        "Each post card displays title, author, date, content preview, and tags",
+        "Posts are ordered with newest first",
+        "Page layout is clean and readable"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create the home page component that fetches all posts using getAllPosts backend method and displays them as cards in reverse chronological order. Each card shows title, author, formatted publication date, content excerpt (first 150 characters), and tags. Include loading and error states using React Query."
+        },
+        {
+          "path": "frontend/src/components/PostCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable post card component that displays a blog post summary including title, author, formatted date, content excerpt, and tags array. Include a clickable area that navigates to the post detail page. Use Shadcn UI Card component for consistent styling."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the HomePage component into the main App router as the root route (/). Ensure the home page is the default landing page for the blog application."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Display full blog post content on a detail page",
+      "acceptanceCriteria": [
+        "Users can navigate to individual post pages",
+        "Full post content is displayed",
+        "All post metadata is visible",
+        "Page is accessible via direct URL with post ID"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PostDetailPage.tsx",
+          "operation": "create",
+          "description": "Create the post detail page component that retrieves a single post by ID from the URL parameter using the getPost backend method. Display the full post including title, author, formatted publication date, complete content (preserving line breaks), and all tags. Include loading, error, and not-found states using React Query."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a route for /post/:id that renders the PostDetailPage component. Ensure the post ID parameter is passed correctly to the component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Provide a form to create new blog posts with validation",
+      "acceptanceCriteria": [
+        "Form includes fields for title, content, author, and tags",
+        "Required fields are validated before submission",
+        "Successfully submitted posts appear in the blog list",
+        "User receives feedback on successful post creation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CreatePostPage.tsx",
+          "operation": "create",
+          "description": "Create a blog post creation page with a form containing validated input fields for title (required), content textarea (required), author name (required), and optional tags (comma-separated input). Use Shadcn UI Form components with validation. On successful submission using the createPost backend method, show success feedback and redirect to the home page. Include error handling for backend failures."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a route for /create that renders the CreatePostPage component. Add navigation links in the app header or navigation bar to access the create post page from the home page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Allow users to edit existing blog posts with pre-populated data",
+      "acceptanceCriteria": [
+        "Users can access an edit interface for existing posts",
+        "Form is pre-filled with current post data",
+        "Updated posts reflect changes immediately",
+        "Post timestamp or edit history is preserved"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/EditPostPage.tsx",
+          "operation": "create",
+          "description": "Create an edit post page that fetches the existing post by ID using the getPost backend method and pre-populates the form fields with current title, content, author, and tags. Use the same form components as CreatePostPage. On submission, call the updatePost backend method and redirect to the post detail page. Include loading and error states."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a route for /post/:id/edit that renders the EditPostPage component. Ensure the post ID parameter is correctly passed to the component."
+        },
+        {
+          "path": "frontend/src/pages/PostDetailPage.tsx",
+          "operation": "modify",
+          "description": "Add an edit button to the post detail page that navigates to the EditPostPage for the current post. Place the button prominently near the post title or metadata section."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Enable post deletion with confirmation",
+      "acceptanceCriteria": [
+        "Users can delete posts from the interface",
+        "Deletion requires confirmation to prevent accidents",
+        "Deleted posts are removed from the list immediately",
+        "Deleted posts cannot be accessed by ID"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PostDetailPage.tsx",
+          "operation": "modify",
+          "description": "Add a delete button to the post detail page that opens a confirmation dialog using Shadcn UI AlertDialog component. On confirmation, call the deletePost backend method and redirect to the home page. Include error handling for deletion failures."
+        },
+        {
+          "path": "frontend/src/components/DeletePostDialog.tsx",
+          "operation": "create",
+          "description": "Create a reusable confirmation dialog component using Shadcn UI AlertDialog that takes a post ID and handles the deletion flow. Include cancel and confirm actions with appropriate messaging to prevent accidental deletions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Apply an editorial design theme with elegant typography and sophisticated styling",
+      "acceptanceCriteria": [
+        "Visual design follows a clear editorial direction",
+        "Typography is elegant and highly readable",
+        "Color scheme supports content focus",
+        "Layout uses whitespace effectively",
+        "Design is consistent across all pages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define the editorial color palette using CSS custom properties with warm earth tones and sophisticated neutrals. Configure elegant typography using serif fonts for headings and sans-serif for body text. Set generous line heights and spacing values to emphasize readability and whitespace. Apply these styles globally to support the magazine aesthetic."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend the Tailwind configuration with custom font families for editorial typography (e.g., Lora or Merriweather for headings, Inter or Source Sans for body). Configure extended spacing scale for generous whitespace. Define custom color palette matching the editorial theme with warm earth tones. Set typography scale for hierarchical text rendering."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a shared layout component that wraps all pages with consistent header, navigation, and footer. Apply the editorial design system with proper spacing, typography hierarchy, and whitespace. Include a navigation bar with links to home and create post pages. Use the editorial color palette and typography settings."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with the Layout component to ensure consistent editorial styling across all pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Display the generated blog header image on the home page",
+      "acceptanceCriteria": [
+        "Generated header image is placed in the correct directory",
+        "Header image displays on the blog home page",
+        "Image is responsive and properly sized"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Add the generated header image from frontend/public/assets/generated/blog-header.dim_1200x400.png as a prominent visual element at the top of the home page. Ensure the image is responsive and scales appropriately across different screen sizes while maintaining its aspect ratio."
+        }
+      ]
+    }
+  ]
+}

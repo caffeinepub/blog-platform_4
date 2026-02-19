@@ -1,0 +1,22 @@
+{
+  "backend/main.mo": "Motoko actor implementing a blog backend with CRUD operations for posts (create, read, update, delete) stored in a Map, with posts sorted by timestamp in reverse chronological order.",
+  "feature_evidence.json": "Feature evidence report documenting five implemented features: home page with post cards, post detail page, post creation form, edit functionality, and delete functionality with confirmation.",
+  "frontend-file-summaries.txt": "JSON object containing one-line summaries of all frontend source files including components, pages, hooks, and configuration files.",
+  "frontend/index.css": "Tailwind CSS configuration with custom CSS variables defining a warm editorial color palette using OKLCH color system for both light and dark modes.",
+  "frontend/index.html": "HTML entry point for the React application with root div and module script reference to main.tsx.",
+  "frontend/src/App.tsx": "Root React component configuring TanStack Router with routes for home, post detail, create, and edit pages, all wrapped in a shared Layout component.",
+  "frontend/src/components/DeletePostDialog.tsx": "AlertDialog component for confirming post deletion with loading state, error handling, and navigation to home page after successful deletion.",
+  "frontend/src/components/Layout.tsx": "Shared layout component with header navigation (logo and write button), main content outlet, and footer including Caffeine attribution link with UTM parameters.",
+  "frontend/src/components/PostCard.tsx": "Reusable card component displaying post summary with title, author, formatted date, content excerpt, and tags, with hover effects and link to detail page.",
+  "frontend/src/hooks/useActor.ts": "React Query hook managing the backend actor instance with Internet Identity authentication, automatically invalidating dependent queries when identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides React context and hooks for Internet Identity authentication on ICP, managing login state, identity storage, and AuthClient lifecycle with configurable options.",
+  "frontend/src/hooks/useQueries.ts": "Defines React Query hooks for CRUD operations on blog posts (getAllPosts, getPost, createPost, updatePost, deletePost) with automatic cache invalidation.",
+  "frontend/src/index.css": "Tailwind CSS configuration with custom CSS variables defining a warm editorial color palette for light and dark modes, plus typography optimizations.",
+  "frontend/src/main.tsx": "Application entry point that sets up React root with QueryClient and InternetIdentityProvider wrappers around the main App component.",
+  "frontend/src/pages/CreatePostPage.tsx": "Form page for creating new blog posts with validation for title, content, author, and tags fields, using React Query mutation to submit data.",
+  "frontend/src/pages/EditPostPage.tsx": "Form page for editing existing blog posts, pre-populating fields from fetched post data and submitting updates via React Query mutation.",
+  "frontend/src/pages/HomePage.tsx": "Landing page displaying a hero image, welcome section, and grid of blog post cards with loading and error states.",
+  "frontend/src/pages/PostDetailPage.tsx": "Displays full blog post content with metadata, tags, and action buttons for editing and deleting, including a delete confirmation dialog.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration file that defines custom theme extensions including typography plugins, color schemes using OKLCH format, custom font families (Inter and Lora), spacing, shadows, and animation keyframes for accordion components.",
+  "project_state.json": "Project state tracking file for a blog application that lists completed features (home page, post detail, create/edit/delete forms, editorial design theme) and pending feature requests with their requirement IDs and version numbers."
+}

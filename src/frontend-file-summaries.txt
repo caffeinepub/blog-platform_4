@@ -1,0 +1,13 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up TanStack Router with routes for home, post detail, create post, and edit post pages, all wrapped in a Layout component.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks for all backend operations including fetching all posts, fetching a single post, creating, updating, and deleting posts with proper cache invalidation.",
+  "frontend/src/components/Layout.tsx": "Shared layout component with header navigation, main content outlet, and footer including the Caffeine attribution link with UTM parameters.",
+  "frontend/src/pages/HomePage.tsx": "Home page displaying the blog header image and a grid of all blog posts in reverse chronological order with loading and error states.",
+  "frontend/src/components/PostCard.tsx": "Reusable card component displaying post summary with title, author, date, excerpt, and tags, with hover effects and navigation to post detail.",
+  "frontend/src/pages/PostDetailPage.tsx": "Post detail page showing full post content with metadata, edit and delete buttons, and proper error handling for missing posts.",
+  "frontend/src/components/DeletePostDialog.tsx": "Confirmation dialog component using AlertDialog for safe post deletion with loading state and navigation after successful deletion.",
+  "frontend/src/pages/CreatePostPage.tsx": "Form page for creating new blog posts with validation for required fields (title, content, author) and optional comma-separated tags input.",
+  "frontend/src/pages/EditPostPage.tsx": "Form page for editing existing posts, pre-populated with current post data, with validation and navigation back to post detail after successful update.",
+  "frontend/src/index.css": "Global styles with warm editorial color palette using OKLCH color system for both light and dark modes, emphasizing readability and sophistication with proper font rendering settings.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with Lora serif font for headings, custom spacing, line heights, and editorial color tokens for a magazine-style aesthetic."
+}
